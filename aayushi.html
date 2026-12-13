@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>Happy Birthday ❤️</title>
+<style>
+  :root {
+    --rose: #ff4d8d;
+    --rose-soft: #ff8fb3;
+    --gold: #e8c86a;
+    --gold-bright: #ffe9a8;
+    --lavender: #b794f6;
+    --deep: #0a0612;
+    --deep2: #150c1f;
+    --glass: rgba(255,255,255,0.05);
+    --glass-border: rgba(255,255,255,0.12);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color: transparent; }
+
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+  body {
+    font-family: 'Segoe UI', 'Poppins', system-ui, -apple-system, sans-serif;
+    background: var(--deep);
+    color: #fff;
+    overflow-x: hidden;
+    min-height: 100vh;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ============ CUSTOM CURSOR (desktop only) ============ */
+  .cursor-glow {
+    position: fixed;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,77,141,0.15), transparent 65%);
+    pointer-events: none;
+    z-index: 1;
+    transform: translate(-50%,-50%);
+    filter: blur(20px);
+    display: none;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .cursor-glow { display: block; }
+  }
+
+  /* ============ BACKGROUND ============ */
+  .bg-layer {
+    position: fixed; inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .mesh {
+    position: absolute; inset: -20%;
+    background:
+      radial-gradient(circle at 20% 30%, rgba(255,77,141,0.25), transparent 40%),
+      radial-gradient(circle at 80% 20%, rgba(183,148,246,0.22), transparent 40%),
+      radial-gradient(circle at 50% 80%, rgba(232,200,106,0.15), transparent 45%),
+      radial-gradient(circle at 90% 70%, rgba(255,77,141,0.18), transparent 40%);
+    animation: meshMove 20s ease-in-out infinite;
+    filter: blur(40px);
+  }
+  @keyframes meshMove {
+    0%,100% { transform: scale(1) rotate(0deg); }
+    50% { transform: scale(1.2) rotate(8deg); }
+  }
+
+  .noise {
+    position: fixed; inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.04;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .petal {
+    position: absolute;
+    pointer-events: none;
+    opacity: 0;
+    animation: petalFall linear infinite;
+    will-change: transform, opacity;
+  }
+  @keyframes petalFall {
+    0% { transform: translateY(-10vh) translateX(0) rotate(0deg); opacity: 0; }
+    8% { opacity: 0.8; }
+    92% { opacity: 0.8; }
+    100% { transform: translateY(110vh) translateX(80px) rotate(540deg); opacity: 0; }
+  }
+
+  .sparkle {
+    position: absolute;
+    width: 2px; height: 2px;
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 0 0 10px 2px rgba(255,233,168,0.9);
+    animation: sparkleAnim 2.5s ease-in-out infinite;
+  }
+  @keyframes sparkleAnim {
+    0%,100% { transform:scale(0); opacity:0; }
+    50% { transform:scale(1); opacity:1; }
+  }
+
+  /* ============ SECTIONS (Responsive Padding) ============ */
+  section {
+    position: relative;
+    z-index: 2;
+    padding: clamp(60px, 10vw, 100px) clamp(16px, 4vw, 20px);
+  }
+  .container { max-width: 1150px; margin: 0 auto; width: 100%; }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: clamp(50px, 8vh, 70px) clamp(16px, 4vw, 20px) clamp(40px, 6vh, 60px);
+    position: relative;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.15);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    padding: clamp(8px, 1.5vw, 10px) clamp(18px, 4vw, 26px);
+    border-radius: 50px;
+    font-size: clamp(9px, 2.2vw, 11px);
+    letter-spacing: clamp(3px, 1vw, 5px);
+    text-transform: uppercase;
+    color: var(--gold-bright);
+    margin-bottom: clamp(24px, 5vw, 35px);
+    font-weight: 500;
+    position: relative;
+    overflow: hidden;
+    animation: badgeGlow 3s ease-in-out infinite;
+    max-width: 100%;
+  }
+  .hero-badge::before {
+    content:'';
+    position:absolute; inset:0;
+    background: linear-gradient(90deg, transparent, rgba(232,200,106,0.2), transparent);
+    animation: badgeShine 3s linear infinite;
+  }
+  @keyframes badgeShine {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+  }
+  @keyframes badgeGlow {
+    0%,100% { box-shadow: 0 0 20px rgba(232,200,106,0.15); }
+    50% { box-shadow: 0 0 40px rgba(232,200,106,0.4); }
+  }
+
+  /* PHOTO STAGE — responsive */
+  .photo-stage {
+    position: relative;
+    width: clamp(180px, 55vw, 280px);
+    height: clamp(180px, 55vw, 280px);
+    margin-bottom: clamp(28px, 5vw, 40px);
+    perspective: 1200px;
+    flex-shrink: 0;
+  }
+
+  .photo-ring {
+    position: absolute;
+    inset: clamp(-22px, -4vw, -25px);
+    border-radius: 50%;
+    border: 1px solid rgba(232,200,106,0.3);
+    animation: ringRotate 12s linear infinite;
+  }
+  .photo-ring.r2 {
+    inset: clamp(-42px, -8vw, -50px);
+    border: 1px dashed rgba(255,77,141,0.3);
+    animation: ringRotate 18s linear infinite reverse;
+  }
+  .photo-ring.r3 {
+    inset: clamp(-62px, -12vw, -75px);
+    border: 1px solid rgba(183,148,246,0.15);
+    animation: ringRotate 25s linear infinite;
+  }
+  @keyframes ringRotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .photo-ring.r1::before {
+    content:'✦';
+    position: absolute;
+    top: -8px; left: 50%;
+    transform: translateX(-50%);
+    color: var(--gold);
+    font-size: clamp(12px, 2vw, 16px);
+  }
+
+  .photo-core {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    overflow: hidden;
+    box-shadow:
+      0 0 0 4px rgba(255,255,255,0.08),
+      0 0 60px rgba(255,77,141,0.4),
+      0 0 100px rgba(255,77,141,0.2),
+      inset 0 0 60px rgba(0,0,0,0.4);
+    transition: transform 0.4s cubic-bezier(0.2,0.8,0.2,1);
+    transform-style: preserve-3d;
+    background: linear-gradient(135deg, #ff4d8d, #b794f6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .photo-core:hover { transform: scale(1.04); }
+
+  .photo-core img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .photo-fallback {
+    font-size: clamp(70px, 20vw, 90px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 100%; height: 100%;
+    background: linear-gradient(135deg, #ff4d8d, #b794f6);
+  }
+
+  .hero-title {
+    font-size: clamp(32px, 9vw, 88px);
+    font-weight: 900;
+    line-height: 1.05;
+    font-family: 'Georgia', serif;
+    letter-spacing: -0.5px;
+    background: linear-gradient(120deg, #ffe9a8 0%, #ff8fb3 30%, #b794f6 60%, #ffe9a8 100%);
+    background-size: 300% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: titleShine 6s linear infinite;
+    filter: drop-shadow(0 4px 30px rgba(255,77,141,0.3));
+    padding: 0 4px;
+  }
+  @keyframes titleShine {
+    to { background-position: 300% center; }
+  }
+
+  .hero-name {
+    font-size: clamp(24px, 6.5vw, 60px);
+    font-weight: 700;
+    font-family: 'Georgia', serif;
+    font-style: italic;
+    color: #fff;
+    margin: clamp(10px, 2vw, 15px) 0 clamp(18px, 4vw, 28px);
+    text-shadow:
+      0 0 20px rgba(255,77,141,0.9),
+      0 0 60px rgba(255,77,141,0.5);
+    min-height: clamp(40px, 8vw, 72px);
+    padding: 0 8px;
+    word-break: break-word;
+    line-height: 1.15;
+  }
+  .hero-name .cursor {
+    display: inline-block;
+    width: 3px; height: 0.85em;
+    background: var(--gold);
+    margin-left: 6px;
+    vertical-align: middle;
+    animation: blink 0.9s infinite;
+    box-shadow: 0 0 10px var(--gold);
+  }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+  .hero-sub {
+    font-size: clamp(13px, 3.6vw, 16px);
+    color: rgba(255,255,255,0.7);
+    max-width: 620px;
+    line-height: 1.9;
+    margin-bottom: clamp(28px, 5vw, 45px);
+    font-weight: 300;
+    letter-spacing: 0.3px;
+    padding: 0 8px;
+  }
+
+  /* Buttons — touch friendly */
+  .hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    padding: 0 8px;
+  }
+
+  .btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #ff4d8d, #c02a63);
+    color: #fff;
+    border: none;
+    padding: clamp(13px, 3vw, 17px) clamp(28px, 6vw, 46px);
+    border-radius: 50px;
+    font-size: clamp(12px, 3vw, 15px);
+    font-weight: 600;
+    cursor: pointer;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-family: inherit;
+    text-decoration: none;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.2,0.8,0.2,1);
+    box-shadow:
+      0 12px 40px rgba(255,77,141,0.4),
+      inset 0 1px 0 rgba(255,255,255,0.3);
+    -webkit-tap-highlight-color: transparent;
+    min-height: 44px;
+    white-space: nowrap;
+  }
+  .btn::before {
+    content:'';
+    position:absolute; inset:0;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    transform: translateX(-100%);
+    transition: transform 0.6s;
+  }
+  .btn:hover::before { transform: translateX(100%); }
+  .btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 20px 55px rgba(255,77,141,0.7), inset 0 1px 0 rgba(255,255,255,0.3);
+  }
+  .btn:active { transform: translateY(-1px) scale(0.98); }
+
+  .btn.gold {
+    background: linear-gradient(135deg, #e8c86a, #b8971f);
+    color: #1a0f08;
+    box-shadow: 0 12px 40px rgba(232,200,106,0.4), inset 0 1px 0 rgba(255,255,255,0.4);
+  }
+  .btn.gold:hover {
+    box-shadow: 0 20px 55px rgba(232,200,106,0.7), inset 0 1px 0 rgba(255,255,255,0.4);
+  }
+
+  .btn.ghost {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.2);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    color: #fff;
+    box-shadow: none;
+  }
+  .btn.ghost:hover {
+    background: rgba(255,255,255,0.08);
+    border-color: var(--gold);
+    box-shadow: 0 0 40px rgba(232,200,106,0.3);
+  }
+
+  .scroll-hint {
+    margin-top: clamp(40px, 8vw, 70px);
+    font-size: 10px;
+    letter-spacing: 5px;
+    color: rgba(255,255,255,0.35);
+    text-transform: uppercase;
+    animation: bounceDown 2.2s infinite;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .scroll-hint::after {
+    content:'';
+    width: 1px; height: 32px;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.5), transparent);
+  }
+  @keyframes bounceDown {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(10px); }
+  }
+
+  /* ---------- SECTION TITLES ---------- */
+  .section-title {
+    text-align:center;
+    font-size: clamp(24px, 6vw, 52px);
+    font-weight: 800;
+    font-family: 'Georgia', serif;
+    margin-bottom: 14px;
+    background: linear-gradient(120deg, #ffe9a8, #ff8fb3, #b794f6);
+    background-size: 200% auto;
+    -webkit-background-clip:text; background-clip:text;
+    -webkit-text-fill-color:transparent;
+    animation: titleShine 7s linear infinite;
+    letter-spacing: -0.3px;
+    line-height: 1.2;
+    padding: 0 8px;
+  }
+  .section-sub {
+    text-align:center;
+    color: rgba(255,255,255,0.45);
+    font-size: clamp(10px, 2.4vw, 12px);
+    letter-spacing: clamp(3px, 1vw, 5px);
+    text-transform: uppercase;
+    margin-bottom: clamp(35px, 6vw, 60px);
+    font-weight: 400;
+    padding: 0 8px;
+  }
+
+  /* ---------- QUOTE ---------- */
+  .quote-section {
+    padding: clamp(70px, 12vw, 120px) clamp(16px, 4vw, 20px);
+    text-align: center;
+  }
+  .quote {
+    font-family: 'Georgia', serif;
+    font-style: italic;
+    font-size: clamp(17px, 4.2vw, 36px);
+    line-height: 1.55;
+    max-width: 850px;
+    margin: 0 auto;
+    color: #fff;
+    position: relative;
+    padding: clamp(25px, 5vw, 30px) clamp(20px, 5vw, 40px);
+    font-weight: 300;
+  }
+  .quote::before {
+    content: '“';
+    font-size: clamp(70px, 15vw, 120px);
+    color: var(--gold);
+    opacity: 0.4;
+    position: absolute;
+    top: clamp(-30px, -6vw, -30px);
+    left: 0;
+    line-height: 1;
+    font-family: Georgia;
+  }
+  .quote-author {
+    margin-top: clamp(25px, 5vw, 35px);
+    font-size: clamp(10px, 2.4vw, 12px);
+    letter-spacing: clamp(3px, 1vw, 5px);
+    text-transform: uppercase;
+    color: var(--gold-bright);
+    font-family: 'Segoe UI', sans-serif;
+    font-style: normal;
+  }
+
+  /* ---------- GALLERY — responsive grid ---------- */
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: clamp(12px, 2.5vw, 20px);
+    perspective: 1500px;
+  }
+  @media (min-width: 600px) {
+    .gallery { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (min-width: 1000px) {
+    .gallery { grid-template-columns: repeat(4, 1fr); }
+  }
+
+  .gallery-item {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    border-radius: clamp(14px, 3vw, 20px);
+    overflow: hidden;
+    background: linear-gradient(135deg, rgba(255,77,141,0.2), rgba(183,148,246,0.2));
+    border: 1px solid var(--glass-border);
+    cursor: pointer;
+    transition: transform 0.5s cubic-bezier(0.2,0.8,0.2,1), box-shadow 0.5s;
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+  .gallery-item img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.7s cubic-bezier(0.2,0.8,0.2,1), filter 0.4s;
+    filter: saturate(0.85) brightness(0.95);
+  }
+  .gallery-item:hover {
+    box-shadow:
+      0 30px 70px rgba(255,77,141,0.4),
+      0 0 40px rgba(183,148,246,0.3);
+    border-color: rgba(232,200,106,0.6);
+  }
+  .gallery-item:hover img {
+    transform: scale(1.1);
+    filter: saturate(1.15) brightness(1.05);
+  }
+  .gallery-item::after {
+    content:'';
+    position:absolute; inset:0;
+    background: linear-gradient(to top, rgba(10,6,18,0.8) 0%, transparent 50%);
+    pointer-events:none;
+  }
+  .gallery-item .placeholder {
+    width:100%; height:100%;
+    display:flex; flex-direction:column;
+    align-items:center; justify-content:center;
+    gap:8px;
+    color: rgba(255,255,255,0.5);
+    font-size: clamp(9px, 2.2vw, 11px);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    text-align: center;
+    padding: 8px;
+  }
+  .gallery-item .placeholder span { font-size: clamp(28px, 8vw, 42px); opacity: 0.6; }
+
+  /* ---------- MESSAGE CARDS — responsive ---------- */
+  .cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(14px, 2.5vw, 22px);
+  }
+  @media (min-width: 550px) {
+    .cards { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (min-width: 900px) {
+    .cards { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  .glass-card {
+    background: rgba(255,255,255,0.035);
+    border: 1px solid rgba(255,255,255,0.1);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border-radius: clamp(16px, 3vw, 22px);
+    padding: clamp(24px, 4vw, 38px) clamp(20px, 3vw, 32px);
+    transition: all 0.5s cubic-bezier(0.2,0.8,0.2,1);
+    position: relative;
+    overflow: hidden;
+  }
+  .glass-card::before {
+    content:'';
+    position:absolute;
+    top:0; left:0; right:0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    opacity: 0.6;
+  }
+  .glass-card::after {
+    content:'';
+    position:absolute;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(255,77,141,0.15), transparent 70%);
+    top: -80px; right: -80px;
+    border-radius: 50%;
+    opacity: 0;
+    transition: opacity 0.5s;
+  }
+  .glass-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(232,200,106,0.35);
+    background: rgba(255,255,255,0.06);
+    box-shadow: 0 25px 60px rgba(0,0,0,0.5);
+  }
+  .glass-card:hover::after { opacity: 1; }
+  .glass-card .icon {
+    font-size: clamp(28px, 6vw, 34px);
+    margin-bottom: clamp(14px, 3vw, 20px);
+    display: inline-block;
+    filter: drop-shadow(0 0 15px rgba(255,77,141,0.6));
+  }
+  .glass-card h3 {
+    font-size: clamp(16px, 4vw, 20px);
+    font-weight: 600;
+    margin-bottom: clamp(10px, 2vw, 14px);
+    color: var(--gold-bright);
+    font-family: 'Georgia', serif;
+    font-style: italic;
+  }
+  .glass-card p {
+    font-size: clamp(13px, 3.2vw, 14.5px);
+    line-height: 1.85;
+    color: rgba(255,255,255,0.72);
+    font-weight: 300;
+  }
+
+  /* ---------- CAKE ---------- */
+  .cake-section { text-align:center; position: relative; overflow: hidden; }
+  .cake-glow {
+    position: absolute;
+    width: clamp(300px, 80vw, 500px);
+    height: clamp(300px, 80vw, 500px);
+    background: radial-gradient(circle, rgba(232,200,106,0.25), transparent 60%);
+    border-radius: 50%;
+    top: 55%; left: 50%;
+    transform: translate(-50%,-50%);
+    pointer-events: none;
+    animation: glowPulse 3.5s ease-in-out infinite;
+    filter: blur(30px);
+  }
+  @keyframes glowPulse {
+    0%,100% { opacity:0.5; transform: translate(-50%,-50%) scale(1); }
+    50% { opacity:1; transform: translate(-50%,-50%) scale(1.2); }
+  }
+  .big-cake {
+    font-size: clamp(80px, 25vw, 140px);
+    display:inline-block;
+    animation: cakeFloat 3.5s ease-in-out infinite;
+    cursor:pointer;
+    user-select:none;
+    position: relative;
+    z-index: 1;
+    filter:
+      drop-shadow(0 25px 40px rgba(255,77,141,0.5))
+      drop-shadow(0 0 60px rgba(232,200,106,0.3));
+    transition: transform 0.3s;
+    line-height: 1;
+  }
+  .big-cake:hover { transform: scale(1.12) rotate(-3deg); }
+  .big-cake:active { transform: scale(0.95); }
+  @keyframes cakeFloat {
+    0%,100% { transform: translateY(0) rotate(-2deg); }
+    50% { transform: translateY(-14px) rotate(2deg); }
+  }
+  .cake-msg {
+    margin-top: clamp(20px, 4vw, 30px);
+    font-size: clamp(14px, 3.4vw, 17px);
+    color: var(--gold-bright);
+    min-height: 26px;
+    font-style: italic;
+    font-family: Georgia, serif;
+    transition: opacity 0.3s;
+    padding: 0 8px;
+  }
+
+  /* ---------- FINAL ---------- */
+  .final-section {
+    text-align: center;
+    padding: clamp(70px, 12vw, 120px) clamp(16px, 4vw, 20px);
+  }
+  .final-text {
+    max-width: 700px;
+    margin: 0 auto;
+    font-size: clamp(14px, 3.4vw, 17px);
+    line-height: 2;
+    color: rgba(255,255,255,0.78);
+    font-weight: 300;
+    font-family: 'Georgia', serif;
+    padding: 0 8px;
+  }
+  .final-text strong {
+    color: var(--gold-bright);
+    font-weight: 600;
+    text-shadow: 0 0 20px rgba(232,200,106,0.5);
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer {
+    text-align:center;
+    padding: clamp(40px, 8vw, 60px) clamp(16px, 4vw, 20px) clamp(60px, 10vw, 90px);
+    color: rgba(255,255,255,0.3);
+    font-size: clamp(9px, 2.2vw, 11px);
+    letter-spacing: clamp(2px, 1vw, 4px);
+    text-transform: uppercase;
+    position: relative;
+    z-index:2;
+    font-weight: 300;
+    line-height: 1.6;
+  }
+  footer .heart-emoji {
+    animation: pulse 1.6s infinite;
+    display:inline-block;
+    color: var(--rose);
+    filter: drop-shadow(0 0 10px var(--rose));
+  }
+  @keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.4)} }
+
+  /* ---------- POPUP — mobile responsive ---------- */
+  .popup {
+    position: fixed;
+    inset: 0;
+    background: rgba(5,3,9,0.92);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index: 1000;
+    padding: clamp(16px, 4vw, 20px);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    overflow-y: auto;
+  }
+  .popup.show { display:flex; animation: fadeIn 0.4s ease; }
+  @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+
+  .popup-content {
+    background: linear-gradient(160deg, rgba(30,20,40,0.95), rgba(15,8,22,0.98));
+    border: 1px solid rgba(232,200,106,0.35);
+    border-radius: clamp(20px, 4vw, 28px);
+    padding: clamp(35px, 7vw, 55px) clamp(22px, 5vw, 38px);
+    max-width: 450px;
+    width: 100%;
+    text-align: center;
+    position: relative;
+    animation: popIn 0.55s cubic-bezier(0.175,0.885,0.32,1.275);
+    box-shadow:
+      0 0 100px rgba(255,77,141,0.4),
+      0 0 0 1px rgba(255,255,255,0.05) inset;
+    margin: auto;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+  @keyframes popIn {
+    from { transform: scale(0.6) translateY(20px); opacity:0; }
+    to { transform: scale(1) translateY(0); opacity:1; }
+  }
+  .popup-content .big-emoji {
+    font-size: clamp(48px, 12vw, 64px);
+    margin-bottom: clamp(14px, 3vw, 22px);
+    display:block;
+    animation: cakeFloat 3s infinite;
+    filter: drop-shadow(0 0 30px rgba(255,77,141,0.7));
+  }
+  .popup-content h2 {
+    font-size: clamp(20px, 5vw, 28px);
+    margin-bottom: clamp(14px, 3vw, 20px);
+    font-family: 'Georgia', serif;
+    font-style: italic;
+    background: linear-gradient(90deg,#ffe9a8,#ff8fb3);
+    -webkit-background-clip:text; background-clip:text;
+    -webkit-text-fill-color:transparent;
+    line-height: 1.3;
+  }
+  .popup-content p {
+    color: rgba(255,255,255,0.85);
+    font-size: clamp(13px, 3.2vw, 15px);
+    line-height: 1.9;
+    margin-bottom: clamp(20px, 4vw, 30px);
+    font-weight: 300;
+  }
+  .close-btn {
+    position:absolute; top:12px; right:14px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 50%;
+    width: 36px; height: 36px;
+    color:#fff;
+    font-size:20px;
+    cursor:pointer;
+    opacity:0.8;
+    transition: all 0.25s;
+    line-height:1;
+    display:flex; align-items:center; justify-content:center;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .close-btn:hover {
+    opacity:1;
+    transform: rotate(90deg);
+    background: rgba(255,77,141,0.2);
+    border-color: var(--rose);
+  }
+
+  /* ---------- SCROLL REVEAL ---------- */
+  .reveal {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 0.9s cubic-bezier(0.2,0.8,0.2,1),
+                transform 0.9s cubic-bezier(0.2,0.8,0.2,1);
+  }
+  .reveal.active { opacity: 1; transform: translateY(0); }
+
+  /* ---------- CONFETTI BURST ---------- */
+  .burst {
+    position: fixed;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 999;
+    animation: burstOut 1.5s ease-out forwards;
+  }
+  @keyframes burstOut {
+    0% { transform: translate(0,0) scale(1); opacity: 1; }
+    100% { transform: translate(var(--bx), var(--by)) scale(0); opacity: 0; }
+  }
+
+  /* ---------- SMALL MOBILE (iPhone SE etc) ---------- */
+  @media (max-width: 380px) {
+    .hero-name { font-size: 22px; }
+    .hero-title { font-size: 30px; }
+    .photo-stage { width: 160px; height: 160px; }
+    .photo-ring { inset: -16px; }
+    .photo-ring.r2 { inset: -32px; }
+    .photo-ring.r3 { inset: -48px; }
+    .big-cake { font-size: 85px; }
+    .quote { font-size: 15px; }
+    .btn { padding: 11px 22px; font-size: 11px; }
+  }
+
+  /* ---------- LANDSCAPE MOBILE ---------- */
+  @media (max-height: 500px) and (orientation: landscape) {
+    .hero { min-height: auto; padding: 40px 20px; }
+    .scroll-hint { display: none; }
+  }
+
+  /* ---------- TABLET ---------- */
+  @media (min-width: 768px) and (max-width: 1024px) {
+    .photo-stage { width: 240px; height: 240px; }
+  }
+
+  /* ---------- REDUCE MOTION ---------- */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<div class="bg-layer">
+  <div class="mesh"></div>
+  <div id="petalLayer"></div>
+  <div id="sparkleLayer"></div>
+</div>
+<div class="noise"></div>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="hero-badge">✦ A Beautiful Soul ✦</div>
+
+  <!-- HERO PHOTO — yahan main photo lagao -->
+  <div class="photo-stage">
+    <div class="photo-ring r1"></div>
+    <div class="photo-ring r2"></div>
+    <div class="photo-ring r3"></div>
+    <div class="photo-core" id="tiltPhoto">
+      <img src="YAHAN_MAIN_PHOTO.jpg" alt="Birthday Star"
+           onerror="this.style.display='none'; this.parentElement.querySelector('.photo-fallback').style.display='flex';">
+      <div class="photo-fallback">🎀</div>
+    </div>
+  </div>
+
+  <h1 class="hero-title">Happy Birthday</h1>
+  <div class="hero-name" id="heroName"></div>
+  <p class="hero-sub">
+    Kuch log zindagi mein aate hain aur sab kuch badal dete hain —<br>
+    tum unmein se ek ho. Aaj tumhara din hai, aur main chahta hoon<br>
+    ki yeh din tumhare liye hamesha yaadgaar rahe.
+  </p>
+
+  <div class="hero-buttons">
+    <button class="btn gold" onclick="showPopup()">💌 Dil Ki Baat</button>
+    <a href="#gallery" class="btn ghost">📸 Gallery</a>
+  </div>
+
+  <div class="scroll-hint">Scroll</div>
+</section>
+
+<!-- ================= QUOTE ================= -->
+<section class="quote-section">
+  <div class="container">
+    <blockquote class="quote reveal">
+      Kuch log duniya ko badalne nahi aate — woh bas kuch logon ki duniya badal dete hain. Tum unmein se ho.
+      <div class="quote-author">— Meri Taraf Se</div>
+    </blockquote>
+  </div>
+</section>
+
+<!-- ================= GALLERY ================= -->
+<section id="gallery">
+  <div class="container">
+    <h2 class="section-title reveal">Yaadon Ki Gallery</h2>
+    <p class="section-sub reveal">Har tasveer, ek kahani</p>
+
+    <div class="gallery reveal">
+      <!-- Photo 1 -->
+      <div class="gallery-item tilt">
+        <img src="PHOTO_1.jpg" alt="Photo 1"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="placeholder" style="display:none;"><span>🖼️</span>Photo 1</div>
+      </div>
+      <!-- Photo 2 -->
+      <div class="gallery-item tilt">
+        <img src="PHOTO_2.jpg" alt="Photo 2"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="placeholder" style="display:none;"><span>🖼️</span>Photo 2</div>
+      </div>
+      <!-- Photo 3 -->
+      <div class="gallery-item tilt">
+        <img src="PHOTO_3.jpg" alt="Photo 3"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="placeholder" style="display:none;"><span>🖼️</span>Photo 3</div>
+      </div>
+      <!-- Photo 4 -->
+      <div class="gallery-item tilt">
+        <img src="PHOTO_4.jpg" alt="Photo 4"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="placeholder" style="display:none;"><span>🖼️</span>Photo 4</div>
+      </div>
+      <!-- Photo 5 -->
+      <div class="gallery-item tilt">
+        <img src="PHOTO_5.jpg" alt="Photo 5"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="placeholder" style="display:none;"><span>🖼️</span>Photo 5</div>
+      </div>
+      <!-- Photo 6 -->
+      <div class="gallery-item tilt">
+        <img src="PHOTO_6.jpg" alt="Photo 6"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="placeholder" style="display:none;"><span>🖼️</span>Photo 6</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MESSAGE CARDS ================= -->
+<section>
+  <div class="container">
+    <h2 class="section-title reveal">Dil Se Kuch Baatein</h2>
+    <p class="section-sub reveal">Jo shayad lafzon mein keh nahi paata</p>
+
+    <div class="cards reveal">
+      <div class="glass-card">
+        <span class="icon">✨</span>
+        <h3>Woh Pehli Baat</h3>
+        <p>Jab bhi tumse baat hoti hai, ek alag si sukoon milti hai. Tumhari presence hi kuch aisi hai — simple, pure, aur beautiful.</p>
+      </div>
+      <div class="glass-card">
+        <span class="icon">🌹</span>
+        <h3>Tumhari Smile</h3>
+        <p>Duniya mein kayi cheezein sundar hain, par tumhari smile ka koi jawab nahi. Woh hamesha aisi hi rahe — kabhi kam na ho.</p>
+      </div>
+      <div class="glass-card">
+        <span class="icon">💫</span>
+        <h3>Tumhare Sapne</h3>
+        <p>Tumhare jo bhi sapne hain, woh sab poore hon. Main hamesha chahta hoon ki tum har unchi udaan bhar sako — bina kisi rukavat ke.</p>
+      </div>
+      <div class="glass-card">
+        <span class="icon">🌙</span>
+        <h3>Tumhari Zindagi</h3>
+        <p>Bhagwan tumhe itni khushi de ki ginte-ginte thak jao. Har subah ek nayi umeed ke saath aaye, har raat sukoon ke saath jaaye.</p>
+      </div>
+      <div class="glass-card">
+        <span class="icon">💝</span>
+        <h3>Mera Pyaar</h3>
+        <p>Tum sirf ek rishta nahi ho — tum meri zindagi ka ek khoobsurat hissa ho. Yeh pyaar hamesha aisa hi rahega, yeh mera vaada hai.</p>
+      </div>
+      <div class="glass-card">
+        <span class="icon">🦋</span>
+        <h3>Aaj Ka Din</h3>
+        <p>Aaj ka din sirf tumhara hai. Enjoy karo, haso, duniya ko bhool jao — kyunki tum deserve karti ho sabse special din.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CAKE ================= -->
+<section class="cake-section">
+  <div class="container" style="position:relative;">
+    <div class="cake-glow"></div>
+    <h2 class="section-title reveal">Cake Cut Karo! 🎂</h2>
+    <p class="section-sub reveal">Cake pe click karo aur wish karo</p>
+    <div class="big-cake" id="bigCake" onclick="blowCandle(event)">🎂</div>
+    <p class="cake-msg" id="cakeMsg"></p>
+  </div>
+</section>
+
+<!-- ================= FINAL WISH ================= -->
+<section class="final-section">
+  <div class="container">
+    <h2 class="section-title reveal">Ek Aakhri Baat</h2>
+    <p class="final-text reveal">
+      Tum meri zindagi ka woh hissa ho jise main kabhi kho nahi sakta.<br>
+      Har khushi tumhare kadam chume, har dukh tumse door rahe.<br><br>
+      Bhagwan tumhe <strong>lambi umar</strong> de, <strong>achhi sehat</strong> de,<br>
+      aur tumhare saare sapne poore kare.<br><br>
+      <strong>Happy Birthday, Meri Pyari Bhatiji! 💖</strong>
+    </p>
+    <div class="reveal" style="margin-top:clamp(30px,5vw,50px);">
+      <button class="btn gold" onclick="showPopup()">💌 Dil Ki Baat Padho</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Made with <span class="heart-emoji">❤️</span> for the most special person (Aapke Chacha Rahul Kumar)
+</footer>
+
+<!-- ================= POPUP ================= -->
+<div class="popup" id="popup">
+  <div class="popup-content">
+    <button class="close-btn" onclick="closePopup()">×</button>
+    <span class="big-emoji">🌹</span>
+    <h2>Happy Birthday, Meri Pyari Bhatiji! 💕</h2>
+    <p>
+      Tum sirf meri batiji nahi ho —<br>
+      tum meri duniya ho, mera garv ho,<br>
+      meri sabse pyaari wajah ho muskurane ki.<br><br>
+      Tumhara har sapna poora ho,<br>
+      har din tumhare naam ka ho.<br><br>
+      <strong>Stay blessed, stay happy! 🎉</strong>
+    </p>
+    <button class="btn" onclick="closePopup()">Thank You ❤️</button>
+  </div>
+</div>
+
+<script>
+  /* ============ NAME — yahan uska naam likho ============ */
+  const NAME = "AAYUSHI";
+
+  /* ============ DETECT TOUCH/MOBILE ============ */
+  const isTouch = window.matchMedia('(hover: none)').matches;
+  const isMobile = window.innerWidth < 768 || isTouch;
+
+  /* ============ CUSTOM CURSOR (desktop only) ============ */
+  const cursorGlow = document.getElementById('cursorGlow');
+  if (!isTouch) {
+    document.addEventListener('mousemove', (e) => {
+      cursorGlow.style.left = e.clientX + 'px';
+      cursorGlow.style.top = e.clientY + 'px';
+    });
+  }
+
+  /* ============ TYPING EFFECT ============ */
+  const heroName = document.getElementById('heroName');
+  let i = 0;
+  function typeName() {
+    if (i < NAME.length) {
+      heroName.innerHTML = NAME.substring(0, i + 1) + '<span class="cursor"></span>';
+      i++;
+      setTimeout(typeName, 140);
+    } else {
+      heroName.innerHTML = NAME + '<span class="cursor"></span>';
+      setTimeout(() => {
+        const c = heroName.querySelector('.cursor');
+        if (c) c.style.display = 'none';
+      }, 2000);
+    }
+  }
+  typeName();
+
+  /* ============ FLOATING PETALS (reduced on mobile) ============ */
+  const petalLayer = document.getElementById('petalLayer');
+  const petalEmojis = ['🌸','🌺','✨','🌹','💫','🦋','🌷'];
+  function createPetal() {
+    const p = document.createElement('div');
+    p.className = 'petal';
+    p.textContent = petalEmojis[Math.floor(Math.random()*petalEmojis.length)];
+    p.style.left = Math.random()*100 + 'vw';
+    p.style.fontSize = (isMobile ? 10 : 12) + Math.random()*(isMobile ? 10 : 16) + 'px';
+    p.style.animationDuration = (10 + Math.random()*8) + 's';
+    p.style.animationDelay = Math.random()*4 + 's';
+    petalLayer.appendChild(p);
+    setTimeout(() => p.remove(), 20000);
+  }
+  // fewer petals on mobile for performance
+  setInterval(createPetal, isMobile ? 1400 : 750);
+
+  /* ============ SPARKLES ============ */
+  const sparkleLayer = document.getElementById('sparkleLayer');
+  function createSparkle() {
+    const s = document.createElement('div');
+    s.className = 'sparkle';
+    s.style.left = Math.random()*100 + 'vw';
+    s.style.top = Math.random()*100 + 'vh';
+    s.style.animationDelay = Math.random()*2 + 's';
+    sparkleLayer.appendChild(s);
+    setTimeout(() => s.remove(), 3200);
+  }
+  setInterval(createSparkle, isMobile ? 900 : 450);
+
+  /* ============ 3D TILT — desktop only ============ */
+  if (!isTouch) {
+    const tiltEls = document.querySelectorAll('.tilt, #tiltPhoto');
+    tiltEls.forEach(el => {
+      el.addEventListener('mousemove', (e) => {
+        const r = el.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        const maxTilt = el.id === 'tiltPhoto' ? 12 : 16;
+        el.style.transform = `rotateY(${x * maxTilt}deg) rotateX(${-y * maxTilt}deg) scale(1.02)`;
+      });
+      el.addEventListener('mouseleave', () => {
+        el.style.transform = '';
+      });
+    });
+  }
+
+  /* ============ CONFETTI BURST ============ */
+  function burstConfetti(x, y, count = 30) {
+    const colors = ['#ff4d8d','#e8c86a','#b794f6','#ffe9a8','#ff8fb3','#fff'];
+    const actualCount = isMobile ? Math.floor(count * 0.6) : count;
+    for (let k = 0; k < actualCount; k++) {
+      const c = document.createElement('div');
+      c.className = 'burst';
+      c.style.left = x + 'px';
+      c.style.top = y + 'px';
+      c.style.background = colors[Math.floor(Math.random()*colors.length)];
+      const angle = Math.random() * Math.PI * 2;
+      const dist = 60 + Math.random() * 150;
+      c.style.setProperty('--bx', Math.cos(angle) * dist + 'px');
+      c.style.setProperty('--by', Math.sin(angle) * dist + 'px');
+      const size = 4 + Math.random() * 6;
+      c.style.width = size + 'px';
+      c.style.height = size + 'px';
+      if (Math.random() > 0.5) c.style.borderRadius = '2px';
+      document.body.appendChild(c);
+      setTimeout(() => c.remove(), 1600);
+    }
+  }
+
+  /* ============ POPUP ============ */
+  function showPopup() {
+    document.getElementById('popup').classList.add('show');
+    document.body.style.overflow = 'hidden';
+    setTimeout(() => {
+      const cx = window.innerWidth / 2;
+      const cy = window.innerHeight / 2;
+      burstConfetti(cx, cy, 50);
+    }, 200);
+  }
+  function closePopup() {
+    document.getElementById('popup').classList.remove('show');
+    document.body.style.overflow = '';
+  }
+  document.getElementById('popup').addEventListener('click', function(e){
+    if (e.target === this) closePopup();
+  });
+
+  /* ============ CAKE ============ */
+  const cakeMsgs = [
+    "Yayyy! Cake cut ho gaya! 🎉",
+    "Tumhari saari wishes poori hon! ✨",
+    "Sabse pyaari ladki ko Happy Birthday! 🥳",
+    "Bhagwan tumhe dher saari khushiyan de! 💖",
+    "Yeh saal tumhara sabse best saal ho! 🌟"
+  ];
+  let msgIndex = 0;
+  function blowCandle(e) {
+    const cake = document.getElementById('bigCake');
+    const msg = document.getElementById('cakeMsg');
+    cake.style.transform = 'scale(0.8) rotate(-15deg)';
+    setTimeout(() => cake.style.transform = '', 350);
+    msg.style.opacity = 0;
+    setTimeout(() => {
+      msg.textContent = cakeMsgs[msgIndex % cakeMsgs.length];
+      msg.style.opacity = 1;
+      msgIndex++;
+    }, 150);
+    // Use touch position on mobile
+    const x = e.clientX || (e.touches && e.touches[0] ? e.touches[0].clientX : window.innerWidth/2);
+    const y = e.clientY || (e.touches && e.touches[0] ? e.touches[0].clientY : window.innerHeight/2);
+    burstConfetti(x, y, 60);
+  }
+
+  /* ============ INITIAL BURST ============ */
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      burstConfetti(window.innerWidth / 2, window.innerHeight / 2, 40);
+    }, 400);
+  });
+
+  /* ============ SCROLL REVEAL ============ */
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(en => {
+      if (en.isIntersecting) {
+        en.target.classList.add('active');
+        io.unobserve(en.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -50px 0px' });
+  reveals.forEach(r => io.observe(r));
+
+  /* ============ VIEWPORT HEIGHT FIX (mobile browser bar) ============ */
+  function setVH() {
+    const vh = window.innerHeight * 0.01;
+    document.documentElement.style.setProperty('--vh', vh + 'px');
+  }
+  setVH();
+  window.addEventListener('resize', setVH);
+  window.addEventListener('orientationchange', setVH);
+</script>
+</body>
+</html>
